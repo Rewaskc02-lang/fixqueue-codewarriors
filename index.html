@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1b2d2a">
+  <meta name="description" content="Turn a client request into an editable project brief with its open decisions and follow-up questions.">
+  <title>FixQueue — Brief Review</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#request">Skip to request</a>
+  <header class="masthead">
+    <div class="mast-inner">
+      <div class="brand">
+        <span class="mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>FixQueue</span>
+      </div>
+      <a href="https://github.com/Rewaskc02-lang/fixqueue-codewarriors">View source <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main>
+    <div class="intro">
+      <h1>Brief review</h1>
+      <p>Turn a client’s request into a brief you can send back for review.</p>
+    </div>
+    <div class="desk">
+      <section class="intake" aria-labelledby="request-heading">
+        <div class="section-head">
+          <h2 id="request-heading"><label for="request">Client request</label></h2>
+          <button class="quiet" id="clear" type="button" disabled>Clear</button>
+        </div>
+        <form id="intake">
+          <p id="request-help">Paste one English-language project request. The text stays in this tab.</p>
+          <textarea id="request" maxlength="5000" rows="9" required aria-describedby="request-help length"
+            spellcheck="true" placeholder="We need a landing page with a contact form. We’ll provide the copy. Can it go live quickly?"></textarea>
+          <div class="input-meta">
+            <details>
+              <summary>Load an example</summary>
+              <ul id="examples"></ul>
+            </details>
+            <span id="length">0 / 5,000</span>
+          </div>
+          <button class="primary" id="generate" type="submit">Draft brief <span aria-hidden="true">→</span></button>
+        </form>
+        <section class="evidence" id="evidence" aria-labelledby="evidence-heading" hidden>
+          <h2 id="evidence-heading">Wording from the request</h2>
+          <p>Match the source numbers in the draft to these excerpts.</p>
+          <ol id="sources"></ol>
+        </section>
+      </section>
+      <section class="output" aria-labelledby="draft-title">
+        <div class="draft-top">
+          <div>
+            <h2 id="draft-title" tabindex="-1">Draft brief</h2>
+            <p id="draft-guide" hidden>Edit any section before sharing it.</p>
+          </div>
+          <button class="copy" id="copy" type="button" disabled>Copy brief</button>
+        </div>
+        <div class="notice" id="stale" role="status" hidden>Request changed. Draft again to use the new text. Rebuilding replaces draft edits.</div>
+        <div class="empty" id="empty">
+          <div class="sheet" aria-hidden="true"><i></i><i></i><i></i></div>
+          <h3>Your draft starts here</h3>
+          <p>Paste a request or load an example, then select Draft brief.</p>
+        </div>
+        <div id="draft" hidden></div>
+        <div class="manual" id="manual" hidden>
+          <label for="manual-text">Copy the selected text with your browser’s copy command</label>
+          <textarea id="manual-text" rows="8" readonly></textarea>
+        </div>
+      </section>
+    </div>
+    <p id="status" role="status" aria-live="polite"></p>
+  </main>
+  <template id="section-template">
+    <section class="draft-section">
+      <div class="section-head">
+        <h3><label></label></h3>
+      </div>
+      <p class="section-help"></p>
+      <textarea spellcheck="true"></textarea>
+    </section>
+  </template>
+</body>
+</html>

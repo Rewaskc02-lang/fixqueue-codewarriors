@@ -1,0 +1,32 @@
+# FixQueue Brief Review
+
+CodeWarriors India 2026 · Round 2 · BriefReady · Rewas Khatri (solo)
+
+FixQueue helps a freelancer review a short client request before quoting the work. Paste the request, draft a brief, make corrections, then copy it back to the client. The draft keeps specific asks, unclear wording, missing decisions, deliverables and follow-up questions in separate sections. Numbered references point to exact excerpts. The original request remains available alongside the draft.
+
+**[Open the live app](https://rewaskc02-lang.github.io/fixqueue-codewarriors/)**
+
+## Try it
+
+1. Choose **Load an example → Studio landing page** or paste your own request.
+2. Select **Draft brief**. The landing page and contact form appear in the checklist. “Can it go live quickly?” and optional booking stay unresolved.
+3. Edit a section. Use **Copy brief** for the full Markdown document or **Copy questions** for the follow-up. If clipboard access is blocked, the app shows selected text for manual copying.
+4. Try **Conflicting handoff** to see how two launch dates and excluded booking are handled.
+
+## Run and test
+
+Serve this folder over HTTP with `python3 -m http.server 8080` and open `http://localhost:8080`. No install, secrets or build step. Run `node --test review.test.mjs` with Node.js 18+.
+
+- `review.mjs` splits the source into excerpts and classifies each using explicit rules for supported scopes, qualifiers, exclusions, deadlines, decision gaps and conflicting wording.
+- `app.mjs` renders a responsive editing workspace and produces a Markdown brief.
+- `review.test.mjs` exercises 12 regression cases with synthetic text.
+
+The request stays in browser-tab memory. There is no account, backend, external runtime API, persistent history or transmission of draft text. The review is a first pass for English-language web briefs. Indirect instructions and unfamiliar wording may require manual correction.
+
+## Round 2 changes and next steps
+
+The Round 1 plan proposed TypeScript, Vite and Vitest. The deployed version uses native JavaScript modules and Node's test runner so judges can use and inspect the same static files without installation. Specific rules put common launch-date and scope conflicts into review, and a separate questions export supports a quick reply to the client.
+
+Proposed Round 3 work: turn client answers into reviewable changes; add a local revision timeline and decision comparisons; export testable acceptance criteria tied to brief decisions.
+
+AI-assisted development and documentation used Codex. The live app uses deterministic rules and does not call a language model. Review the generated draft before sharing it.
