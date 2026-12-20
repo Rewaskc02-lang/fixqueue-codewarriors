@@ -8,10 +8,12 @@ FixQueue helps a freelancer review a short client request before quoting the wor
 
 ## Try it
 
-1. Choose **Load an example → Studio landing page** or paste your own request.
-2. Select **Draft brief**. The landing page and contact form appear in the checklist. “Can it go live quickly?” and optional booking stay unresolved.
-3. Edit a section. Use **Copy brief** for the full Markdown document or **Copy questions** for the follow-up. If clipboard access is blocked, the app shows selected text for manual copying.
-4. Try **Conflicting handoff** to see how two launch dates and excluded booking are handled.
+1. Open the built-in studio example, or select **New request**, paste your own text and choose **Draft brief**.
+2. Click a numbered reference to highlight the corresponding excerpt. Check that the landing page and contact form are agreed, while “quickly” and optional booking stay open.
+3. Select **Edit** on any working section, or tick a deliverable directly. Use **Brief preview** to check the assembled draft and original request.
+4. Select **Copy brief** for the full Markdown document or **Copy questions** for the follow-up. If clipboard access is blocked, the app shows selected text for manual copying.
+
+The **Conflicting handoff** example shows two unresolved dates and an excluded deliverable.
 
 ## Run and test
 
