@@ -72,3 +72,10 @@ test("concrete dated copy delivery does not compete with the launch date", () =>
   assert.match(result.confirmed, /Launch on 10 January 2027/);
   assert.doesNotMatch(result.unclear, /Multiple possible launch dates/);
 });
+
+test("client questions make sense without numbered excerpts", () => {
+  const { questions } = reviewRequest(examples["Studio landing page"]);
+  assert.match(questions, /online booking/);
+  assert.match(questions, /design modern/);
+  assert.doesNotMatch(questions, /\[\d+\]/);
+});

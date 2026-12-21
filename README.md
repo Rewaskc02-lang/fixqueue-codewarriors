@@ -10,8 +10,8 @@ FixQueue helps a freelancer review a short client request before quoting the wor
 
 1. Open the built-in studio example, or select **New request**, paste your own text and choose **Draft brief**.
 2. Click a numbered reference to highlight the corresponding excerpt. Check that the landing page and contact form are agreed, while “quickly” and optional booking stay open.
-3. Select **Edit** on any working section, or tick a deliverable directly. Use **Brief preview** to check the assembled draft and original request.
-4. Select **Copy brief** for the full Markdown document or **Copy questions** for the follow-up. If clipboard access is blocked, the app shows selected text for manual copying.
+3. Select **Edit** on any working section, or tick a deliverable directly. Use **Preview** to check the assembled draft and original request.
+4. Select **Copy brief** for the full Markdown document or download it with the arrow button. Open **Questions** and select **Copy questions** for the follow-up. If clipboard access is blocked, the app shows selected text for manual copying.
 
 The **Conflicting handoff** example shows two unresolved dates and an excluded deliverable.
 
@@ -21,7 +21,7 @@ Serve this folder over HTTP with `python3 -m http.server 8080` and open `http://
 
 - `review.mjs` splits the source into excerpts and classifies each using explicit rules for supported scopes, qualifiers, exclusions, deadlines, decision gaps and conflicting wording.
 - `app.mjs` renders a responsive editing workspace and produces a Markdown brief.
-- `review.test.mjs` exercises 12 regression cases with synthetic text.
+- `review.test.mjs` exercises 13 regression cases with synthetic text.
 
 The request stays in browser-tab memory. There is no account, backend, external runtime API, persistent history or transmission of draft text. The review is a first pass for English-language web briefs. Indirect instructions and unfamiliar wording may require manual correction.
 

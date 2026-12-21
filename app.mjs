@@ -1,4 +1,4 @@
-import { examples, reviewRequest } from "./review.mjs";
+import { examples, reviewRequest } from "./review.mjs?v=round2-workspace";
 
 const get = id => document.getElementById(id);
 const request = get("request");
@@ -51,9 +51,9 @@ function showSnippet(id, button) {
   const selected = snippets.get(id);
   if (!selected) return;
   if (backToReference) backToReference.remove();
-  backToReference = node("button", "Back to review ↑", "button inline");
+  backToReference = node("button", "Back to review", "button inline");
   backToReference.type = "button";
-  backToReference.addEventListener("click", () => button.focus());
+  backToReference.addEventListener("click", () => { showSource(false); button.focus(); });
   get("evidence").prepend(backToReference);
   for (const excerpt of snippets.values()) excerpt.classList.toggle("is-selected", excerpt === selected);
   showSource(true);
@@ -65,22 +65,25 @@ function updateInputState() {
   get("length").textContent = request.value.length.toLocaleString("en-IN") + " / 5,000";
   get("clear").disabled = !request.value && !hasDraft;
   get("example-label").hidden = !exampleTitle;
-  get("example-label").textContent = exampleTitle ? "Example · " + exampleTitle : "";
+  get("example-label").textContent = exampleTitle ? "Sample · " + exampleTitle : "";
   get("show-evidence").disabled = !hasDraft;
   get("show-brief").disabled = !hasDraft;
   const stale = hasDraft && request.value !== source;
-  get("generate").firstChild.textContent = hasDraft && !stale ? "View draft " : "Draft brief ";
+  get("generate").firstChild.textContent = hasDraft && !stale ? "Review brief " : "Draft brief ";
   get("stale").hidden = !stale;
-  copyButton.disabled = !hasDraft || stale;
+  get("questions-tab").disabled = !hasDraft;
+  get("download").disabled = copyButton.disabled = !hasDraft || stale;
   if (hasDraft) get("copy-questions").disabled = stale;
   manual.hidden = true;
 }
 
-function showReview(preview) {
+function showReview(preview, questions = false) {
+  draft.classList.toggle("questions", questions);
+  get("questions-tab").setAttribute("aria-pressed", String(questions));
   if (preview) renderBrief();
   draft.hidden = preview || !hasDraft;
   brief.hidden = !preview || !hasDraft;
-  get("show-review").setAttribute("aria-pressed", String(!preview));
+  get("show-review").setAttribute("aria-pressed", String(!preview && !questions));
   get("show-brief").setAttribute("aria-pressed", String(preview));
 }
 
@@ -119,9 +122,14 @@ function renderReadView(target, key, field) {
     } else if (number) {
       row.append(node("span", number[1] + ".", "row-index"));
     }
+    if (key === "unclear" && text.includes("” — ")) {
+      const [quote, reason] = text.split("” — ");
+      label.replaceChildren(node("strong", quote + "”"),node("small",reason));
+    }
+    if (key === "missing") label.textContent = text.replace(/ — (To clarify|To be confirmed)\.$/, "");
     row.append(label);
     if (snippetId && snippets.has(snippetId)) {
-      const button = node("button", "[" + snippetId + "]", "reference");
+      const button = node("button", String(snippetId), "reference");
       button.type = "button";
       button.setAttribute("aria-label", "Show source excerpt " + snippetId);
       button.addEventListener("click", () => showSnippet(snippetId, button));
@@ -137,6 +145,7 @@ function renderSection(key, title, tone, value) {
   const field = section.querySelector("textarea");
   const content = section.querySelector(".section-content");
   const editButton = section.querySelector(".edit");
+  section.dataset.key = key;
   section.dataset.tone = tone;
   section.querySelector("h3").textContent = title;
   field.value = value;
@@ -303,4 +312,12 @@ get("clear").addEventListener("click", () => {
   request.focus();
 });
 
+get("questions-tab").addEventListener("click", () => showReview(false,true));
+get("download").addEventListener("click", () => {
+  const file = node("a");
+  file.download = "project-brief.md";
+  file.href = URL.createObjectURL(new Blob([makeExport()], {type:"text/markdown"}));
+  file.click();
+  setTimeout(() => URL.revokeObjectURL(file.href), 30000);
+});
 loadExample(Object.keys(examples)[0], false);

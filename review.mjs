@@ -70,10 +70,10 @@ function classify(item) {
   if (acceptance.test(quote)) topics.add("acceptance");
 
   let reason = "";
-  if (/\?\s*$/.test(quote) || /^(?:[-*•]\s*)?(?:can|could|would|should|will|do|does|is|are)\s+(?:you|we|it|there|the)\b/i.test(quote)) reason = "Asked as a question";
-  else if (tentative.test(quote)) reason = "Conditional or optional wording";
+  if (/\?\s*$/.test(quote) || /^(?:[-*•]\s*)?(?:can|could|would|should|will|do|does|is|are)\s+(?:you|we|it|there|the)\b/i.test(quote)) reason = relative.test(quote) ? "Asked as a question without an exact date" : "Asked as a question";
+  else if (tentative.test(quote)) reason = "Confirm whether this belongs in the first release";
   else if (relative.test(quote)) reason = "Timing needs an exact date";
-  else if (subjective.test(quote)) reason = "Preference needs a concrete example or measure";
+  else if (subjective.test(quote)) reason = "Ask for a reference or a measurable goal";
   else if (timing.test(quote) && !date && /\b(?:deadline|due|live|launch|go-live)\b/i.test(quote)) reason = "Launch timing is unspecified";
   else if (budgetTopic.test(quote) && !budgetAmount.test(quote)) reason = "Budget amount is unspecified";
   else if (names.length && /\b(?:or|versus|vs\.?)\b/i.test(quote)) reason = "Alternatives need a choice";
@@ -122,9 +122,14 @@ export function reviewRequest(source) {
   const questions = missing.map(([, , question]) => question);
   for (const item of unclear) {
     if (item.topics.size === 0 || subjective.test(item.quote) || tentative.test(item.quote)) {
-      questions.push(subjective.test(item.quote)
-        ? `What example or measurable criterion would satisfy the wording in [${item.id}]?`
-        : `How should we treat the wording in [${item.id}] for the first delivery?`);
+      const wording = item.quote.replace(/[.!?]+$/, "");
+      if (subjective.test(item.quote)) {
+        questions.push(`You wrote “${wording}”. Could you share an example and tell us what you like about it?`);
+      } else if (tentative.test(item.quote) && item.names.length === 1) {
+        questions.push(`Should we include ${item.names[0].toLowerCase()} in the first release or leave it for later?`);
+      } else {
+        questions.push(`You mentioned “${wording}”. What should we deliver for that part?`);
+      }
     }
   }
   const lines = (entries, empty) => entries.length ? entries.join("\n") : empty;
